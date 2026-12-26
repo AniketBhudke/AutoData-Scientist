@@ -1,0 +1,28 @@
+{
+  "name": "intellipulse-frontend",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 8080",
+    "test": "vitest run src/__tests__/unit.test.jsx",
+    "test:e2e": "E2E_API=http://localhost:8000 vitest run src/__tests__/e2e.test.jsx"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0",
+    "recharts": "^3.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^27.0.0",
+    "undici": "^8.14.1",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,34 @@
+# Web / API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+pydantic-settings>=2.3
+email-validator>=2.1
+httpx>=0.27
+# Database
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg2-binary>=2.9
+# Security
+argon2-cffi>=23.1
+PyJWT>=2.8
+# Data / ML
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.5
+xgboost>=2.0
+statsmodels>=0.14
+shap>=0.45
+joblib>=1.3
+pyarrow>=15
+openpyxl>=3.1
+# Text-to-SQL safety + sandboxed execution
+duckdb>=1.0
+sqlglot>=25
+# Reports
+reportlab>=4.0
+matplotlib>=3.8
+# Tests
+pytest>=8

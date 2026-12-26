@@ -1,0 +1,48 @@
+# docker compose up --build            -> React app :8080, API :8000 (docs at /docs), PostgreSQL + pgvector
+# docker compose --profile ollama up   -> adds a local LLM server (then set LLM_PROVIDER=ollama in .env)
+# docker compose --profile mlflow up   -> adds an MLflow tracking server on :5000
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-intellipulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-intellipulse}
+      POSTGRES_DB: ${POSTGRES_DB:-intellipulse}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-intellipulse}"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-intellipulse}:${POSTGRES_PASSWORD:-intellipulse}@db:5432/${POSTGRES_DB:-intellipulse}
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+    volumes: [storage:/data/storage]
+
+  frontend:                      # React (Vite) build served by nginx, which proxies /api -> backend
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+  ollama:
+    image: ollama/ollama
+    profiles: [ollama]
+    volumes: [ollama:/root/.ollama]
+    ports: ["11434:11434"]
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow
+    profiles: [mlflow]
+    command: mlflow server --host 0.0.0.0 --port 5000
+    ports: ["5000:5000"]
+
+volumes:
+  pgdata:
+  storage:
+  ollama:

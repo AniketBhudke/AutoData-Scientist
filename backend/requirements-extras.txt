@@ -1,0 +1,5 @@
+# Optional upgrades (not needed for the default setup)
+sentence-transformers>=3.0     # EMBEDDING_BACKEND=sentence-transformers (semantic embeddings, runs locally)
+mlflow>=2.14                   # set MLFLOW_TRACKING_URI to log experiments
+evidently>=0.4                 # alternative drift reports (a built-in PSI/KS implementation is already included)
+xlrd>=2.0                      # legacy .xls uploads

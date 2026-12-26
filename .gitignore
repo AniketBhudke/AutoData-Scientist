@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+backend/storage/
+backend/*.db
+*.sqlite
+.pytest_cache/
+.ipynb_checkpoints/
+mlruns/
+node_modules/
+frontend/dist/
