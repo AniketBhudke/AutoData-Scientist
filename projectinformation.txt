@@ -1,0 +1,74 @@
+INTELLIPULSE AI - PROJECT INFORMATION
+=====================================
+
+Overview
+--------
+IntelliPulse AI is a web application for data exploration and predictive analytics.
+Users can upload datasets, view data quality and visualizations, train machine-learning
+models, review predictions and anomalies, and ask questions through an AI analyst.
+
+Technology
+----------
+Frontend: React 19, Vite, React Router, Recharts
+Backend: Python, FastAPI
+Database: SQLite for local development; PostgreSQL is supported for production
+Authentication: JWT-based authentication
+Machine learning and analytics: scikit-learn and application analytics services
+
+Deployment
+----------
+Frontend hosting: Vercel
+Vercel project URL: https://auto-data-scientist.vercel.app
+Frontend project root: frontend
+Frontend build command: npm run build
+Frontend output directory: dist
+
+Backend hosting: Render
+Render service URL: https://intelli-pulse-backend.onrender.com
+API health check: https://intelli-pulse-backend.onrender.com/api/health
+
+Required deployment environment variables
+------------------------------------------
+Vercel:
+  VITE_API_URL=https://intelli-pulse-backend.onrender.com
+  Set this for the Production environment and redeploy after changing it.
+
+Render:
+  CORS_ORIGINS=https://auto-data-scientist.vercel.app
+  Set this to the exact frontend origin (no trailing slash). Add any custom
+  frontend domain as another comma-separated origin.
+  DATABASE_URL should point to a persistent production PostgreSQL database.
+  SECRET_KEY should be a strong private value; Render can generate one.
+
+Never put passwords, API keys, SECRET_KEY values, or database credentials in this
+file or commit them to the repository.
+
+Git and deployment notes
+------------------------
+The local Git branch shown during setup was intellipulse-v2. Make sure Vercel's
+Production Branch points to the branch containing the frontend changes. The
+Root Directory should be frontend. Render was shown tracking main; verify its
+branch before relying on backend code changes.
+
+Accounts
+--------
+There is no documented default login account. Register through the application
+using an email you control and a password you choose. Do not store user passwords
+in this file.
+
+Local development on Windows
+-----------------------------
+Backend (from the repository root):
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -r backend\requirements.txt
+  cd backend
+  python -m uvicorn app.main:app --port 8000
+
+Frontend (in another PowerShell terminal, from the repository root):
+  cd frontend
+  npm install
+  npm run dev
+
+The local frontend is normally served at http://localhost:5173 and the API at
+http://localhost:8000.
