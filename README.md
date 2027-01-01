@@ -51,6 +51,15 @@ docker compose up --build   # UI http://localhost:8080 · API http://localhost:8
 ```
 Optional: `--profile ollama` (local LLM; then `LLM_PROVIDER=ollama`, `LLM_MODEL=llama3.1`, `LLM_BASE_URL=http://ollama:11434/v1`) and `--profile mlflow`.
 
+## Deploy frontend to Vercel and backend to Render
+The frontend and API are separate services in this setup. Configure both sides before testing sign-in:
+
+1. Deploy the `backend` directory as a Render web service using the included `render.yaml`. In the service's **Environment** settings, set `CORS_ORIGINS` to the exact public Vercel origin, for example `https://your-app.vercel.app` (no trailing slash). For a custom domain, include that origin too; separate multiple origins with commas.
+2. Deploy the `frontend` directory as the Vercel project root. Add the environment variable `VITE_API_URL` with the Render service's public base URL, for example `https://your-backend.onrender.com` (no `/api` suffix).
+3. Redeploy the Vercel project after adding or changing `VITE_API_URL`; Vite embeds it at build time. Confirm the Render service is awake and `/api/health` responds before signing in.
+
+The login endpoints are under `/api`, so the frontend must use the Render URL and Render must allow the Vercel origin. Leaving `VITE_API_URL` unset makes the browser call the Vercel site itself, not the Render API.
+
 ## LLM / embedding providers (provider-independent)
 | `LLM_PROVIDER` | What it does |
 |---|---|

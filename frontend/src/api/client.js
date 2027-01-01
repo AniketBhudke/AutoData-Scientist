@@ -32,7 +32,10 @@ async function request(method, path, { json, form, params, blob } = {}) {
   try {
     res = await fetch(`${BASE}${path}${qs}`, { method, headers, body });
   } catch {
-    throw new ApiError(0, "Cannot reach the server. Is the backend running on port 8000?");
+    const message = import.meta.env.DEV
+      ? "Cannot reach the backend. Check that it is running on port 8000."
+      : "Cannot reach the API. Check that VITE_API_URL points to your Render backend and CORS_ORIGINS includes this site's Vercel URL.";
+    throw new ApiError(0, message);
   }
   if (res.status === 401 && tok && !path.startsWith("/api/auth/login")) { setToken(null); onUnauthorized(); }
   if (!res.ok) {
